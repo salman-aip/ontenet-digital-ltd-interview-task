@@ -1,3 +1,7 @@
+# ontenet-digital-ltd-interview-task
+
+Energy-packed website template featuring 3D animations designed to captivate and engage.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
