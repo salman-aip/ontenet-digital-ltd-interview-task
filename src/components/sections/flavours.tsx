@@ -34,20 +34,6 @@ export function Flavours() {
                   style={{ background: `radial-gradient(circle, ${flavor.accent}40 0%, transparent 65%)` }}
                 />
                 <div className={`relative aspect-[0.4] ${heights[i]}`}>
-                  {/* very faint neutral silver rim light tracing the can body
-                      (body starts ~1% into the PNG box) so the shape reads on black */}
-                  <div
-                    aria-hidden
-                    style={{
-                      borderColor: "rgba(225,225,225,0.20)",
-                      left: "calc(1% - 2px)",
-                      /* middle half of the can body only */
-                      top: `${flavor.bodyTop + (flavor.bodyBottom - flavor.bodyTop) * 0.25}%`,
-                      width: `calc(${flavor.bodyWidth}% + 4px)`,
-                      height: `${(flavor.bodyBottom - flavor.bodyTop) * 0.5}%`,
-                    }}
-                    className="absolute border-x"
-                  />
                   <Image
                     src={flavor.image}
                     alt={`${flavor.name} energy drink can`}
