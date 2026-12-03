@@ -34,6 +34,17 @@ export function Flavours() {
                   style={{ background: `radial-gradient(circle, ${flavor.accent}40 0%, transparent 65%)` }}
                 />
                 <div className={`relative aspect-[0.4] ${heights[i]}`}>
+                  {/* silver silhouette outline, generated from the can body
+                      only (trail excluded), sitting exactly behind the can */}
+                  <Image
+                    src={flavor.outline}
+                    alt=""
+                    aria-hidden
+                    width={flavor.imageWidth}
+                    height={flavor.imageHeight}
+                    sizes="(max-width: 768px) 40vw, 12rem"
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
                   <Image
                     src={flavor.image}
                     alt={`${flavor.name} energy drink can`}
