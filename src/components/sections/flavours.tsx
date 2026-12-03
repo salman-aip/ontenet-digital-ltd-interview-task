@@ -41,9 +41,10 @@ export function Flavours() {
                     style={{
                       borderColor: "rgba(225,225,225,0.20)",
                       left: "calc(1% - 2px)",
-                      top: `${flavor.bodyTop}%`,
+                      /* middle half of the can body only */
+                      top: `${flavor.bodyTop + (flavor.bodyBottom - flavor.bodyTop) * 0.25}%`,
                       width: `calc(${flavor.bodyWidth}% + 4px)`,
-                      height: `${flavor.bodyBottom - flavor.bodyTop}%`,
+                      height: `${(flavor.bodyBottom - flavor.bodyTop) * 0.5}%`,
                     }}
                     className="absolute border-x"
                   />
