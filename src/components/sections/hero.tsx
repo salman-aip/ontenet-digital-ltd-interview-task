@@ -1,4 +1,4 @@
-import { EnergyCan, flavors } from "@/components/energy-can";
+import Image from "next/image";
 
 function FacebookIcon() {
   return (
@@ -40,8 +40,6 @@ const socials = [
 
 /** Frame 001 — hero: giant NITRO type behind a horizontal can. */
 export function Hero() {
-  const heroFlavor = flavors[2]; // NITRO GREEN
-
   return (
     <section id="home" className="relative flex min-h-svh flex-col overflow-hidden bg-coal">
       {/* vignette */}
@@ -53,12 +51,16 @@ export function Hero() {
           NITRO
         </h1>
 
-        {/* horizontal can, laid over the headline */}
-        <div className="absolute top-1/2 left-1/2 z-10 h-[clamp(7rem,17vw,13rem)] w-[clamp(20rem,52vw,44rem)] -translate-x-1/2 -translate-y-1/2">
+        {/* real can artwork, laid over the headline */}
+        <div className="absolute top-1/2 left-1/2 z-10 aspect-[1024/406] w-[clamp(22rem,60vw,54rem)] -translate-x-1/2 -translate-y-1/2">
           <div className="animate-float relative h-full w-full">
-            <EnergyCan
-              flavor={heroFlavor}
-              className="absolute top-1/2 left-1/2 aspect-[0.34] h-[clamp(20rem,52vw,44rem)] -translate-x-1/2 -translate-y-1/2 rotate-90"
+            <Image
+              src="/images/nitro-can-hero.png"
+              alt="NITRO energy drink can"
+              fill
+              priority
+              sizes="(max-width: 768px) 92vw, 54rem"
+              className="object-contain drop-shadow-[0_35px_50px_rgba(0,0,0,0.85)]"
             />
           </div>
         </div>
