@@ -42,7 +42,16 @@ export function Flavours() {
                 />
               </div>
             </div>
-            <h3 className="display-italic mt-7 text-lg text-white transition-colors group-hover:text-nitro sm:text-xl">
+            {/* floor shadow — centre flavour is active, hover activates the rest */}
+            <div
+              aria-hidden
+              className={`-mt-2 h-5 w-[78%] rounded-[100%] transition-all duration-500 group-hover:border-[3px] group-hover:border-[#3C3C3C] group-hover:bg-[#828282] group-hover:shadow-[0_4px_29.9px_0_#E0E6005C] ${
+                i === 2
+                  ? "border-[3px] border-[#3C3C3C] bg-[#828282] shadow-[0_4px_29.9px_0_#E0E6005C]"
+                  : "bg-[#212121]"
+              }`}
+            />
+            <h3 className="display-italic mt-6 text-lg text-white transition-colors group-hover:text-nitro sm:text-xl">
               {flavor.name}
             </h3>
             <p className="mt-1 text-[0.7rem] font-medium tracking-wide text-white/50">{flavor.intensity}</p>
