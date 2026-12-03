@@ -27,8 +27,8 @@ export function Since() {
           <div className="h-[22rem] sm:h-[26rem] lg:h-[32rem] lg:w-[78%]">
             <PhotoPanel />
           </div>
-          {/* horizontal can overlapping the photo and headline */}
-          <div className="absolute top-1/2 left-1/2 z-10 aspect-[1024/411] w-[clamp(20rem,52vw,46rem)] -translate-x-1/2 -translate-y-1/2 lg:left-[54%]">
+          {/* horizontal can overlapping the photo and reaching towards the headline */}
+          <div className="absolute top-1/2 left-1/2 z-10 aspect-[1024/411] w-[min(94vw,36rem)] -translate-x-1/2 -translate-y-1/2 md:w-[44rem] lg:left-[68%] lg:w-[58rem] xl:w-[64rem]">
             <div className="animate-float-slow relative h-full w-full">
               <Image
                 src="/images/nitro-can-horizontal.png"
