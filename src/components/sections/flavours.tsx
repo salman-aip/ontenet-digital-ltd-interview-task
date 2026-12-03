@@ -25,32 +25,38 @@ export function Flavours() {
             key={flavor.id}
             className={`group flex cursor-pointer flex-col items-center text-center ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}
           >
-            <div className="relative transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.03]">
-              {/* flavour glow */}
-              <div
-                className="animate-pulse-glow absolute inset-[10%] rounded-full blur-3xl"
-                style={{ background: `radial-gradient(circle, ${flavor.accent}40 0%, transparent 65%)` }}
-              />
-              <div className={`relative aspect-[0.4] ${heights[i]}`}>
-                <Image
-                  src={flavor.image}
-                  alt={`${flavor.name} energy drink can`}
-                  width={flavor.imageWidth}
-                  height={flavor.imageHeight}
-                  sizes="(max-width: 768px) 40vw, 12rem"
-                  className="h-full w-full object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]"
+            {/* can box — its width defines the product width for the shadow */}
+            <div className="flex w-fit flex-col items-start">
+              <div className="relative transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.03]">
+                {/* flavour glow */}
+                <div
+                  className="animate-pulse-glow absolute inset-[10%] rounded-full blur-3xl"
+                  style={{ background: `radial-gradient(circle, ${flavor.accent}40 0%, transparent 65%)` }}
                 />
+                <div className={`relative aspect-[0.4] ${heights[i]}`}>
+                  <Image
+                    src={flavor.image}
+                    alt={`${flavor.name} energy drink can`}
+                    width={flavor.imageWidth}
+                    height={flavor.imageHeight}
+                    sizes="(max-width: 768px) 40vw, 12rem"
+                    className="h-full w-full object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]"
+                  />
+                </div>
               </div>
+              {/* floor shadow — same width as the can body, never wider.
+                  Body starts ~1% into the PNG box; centre flavour is active,
+                  hover activates the rest */}
+              <div
+                aria-hidden
+                style={{ width: `${flavor.bodyWidth}%` }}
+                className={`-mt-3 ml-[1%] h-[1.15rem] rounded-[100%] transition-all duration-500 group-hover:border-[3px] group-hover:border-[#3C3C3C] group-hover:bg-[#828282] group-hover:shadow-[0_4px_29.9px_0_#E0E6005C] ${
+                  i === 2
+                    ? "border-[3px] border-[#3C3C3C] bg-[#828282] shadow-[0_4px_29.9px_0_#E0E6005C]"
+                    : "bg-[#212121]"
+                }`}
+              />
             </div>
-            {/* floor shadow — centre flavour is active, hover activates the rest */}
-            <div
-              aria-hidden
-              className={`-mt-3 h-[1.15rem] w-[92%] rounded-[100%] transition-all duration-500 group-hover:border-[3px] group-hover:border-[#3C3C3C] group-hover:bg-[#828282] group-hover:shadow-[0_4px_29.9px_0_#E0E6005C] ${
-                i === 2
-                  ? "border-[3px] border-[#3C3C3C] bg-[#828282] shadow-[0_4px_29.9px_0_#E0E6005C]"
-                  : "bg-[#212121]"
-              }`}
-            />
             <h3 className="display-italic mt-8 text-base whitespace-nowrap text-white transition-colors group-hover:text-nitro sm:text-lg xl:text-xl">
               {flavor.name}
             </h3>
