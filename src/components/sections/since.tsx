@@ -9,17 +9,11 @@ function PhotoPanel() {
       <div className="absolute top-[30%] left-[8%] h-32 w-32 rounded-full bg-white/10 blur-2xl" />
       {/* pitch stripes */}
       <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.06)_0_3rem,transparent_3rem_6rem)] [mask-image:linear-gradient(to_top,black,transparent)]" />
-      {/* player silhouette */}
-      <svg viewBox="0 0 300 260" className="absolute bottom-0 left-[6%] w-[62%] text-black/80" fill="currentColor" aria-hidden>
-        <circle cx="88" cy="34" r="20" />
-        <path d="M70 52 L118 58 L138 108 L104 116 L96 92 L84 118 L58 112 L48 70 Z" />
-        <path d="M84 114 L102 112 L112 176 L132 214 L112 224 L82 178 Z" />
-        <path d="M58 112 L82 118 L64 168 L48 216 L28 206 L34 156 Z" />
-        <path d="M52 66 L20 92 L30 108 L58 90 Z" />
-        <path d="M124 66 L164 54 L170 72 L134 88 Z" />
-      </svg>
+      {/* floodlight beams */}
+      <div className="absolute -top-[20%] left-[16%] h-[85%] w-[16%] rotate-[24deg] bg-gradient-to-b from-white/25 to-transparent blur-md" />
+      <div className="absolute -top-[20%] right-[20%] h-[85%] w-[13%] rotate-[-20deg] bg-gradient-to-b from-white/20 to-transparent blur-md" />
       {/* ball */}
-      <svg viewBox="0 0 100 100" className="absolute bottom-[7%] left-[38%] w-[19%]" aria-hidden>
+      <svg viewBox="0 0 100 100" className="absolute bottom-[6%] left-[10%] w-[15%] opacity-90" aria-hidden>
         <circle cx="50" cy="50" r="46" fill="#e8e8e8" />
         <polygon points="50,32 64,42 59,58 41,58 36,42" fill="#111" />
         <polygon points="50,6 60,20 42,20" fill="#111" />
