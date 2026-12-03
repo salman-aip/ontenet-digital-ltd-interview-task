@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/sections/hero";
 import { Since } from "@/components/sections/since";
+import { Flavours } from "@/components/sections/flavours";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Since />
+      <Flavours />
     </main>
   );
 }

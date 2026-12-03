@@ -1,0 +1,40 @@
+import { EnergyCan, flavors } from "@/components/energy-can";
+
+/** Can heights from the Figma frame — centre (GREEN) is the hero flavour. */
+const heights = [
+  "h-64 sm:h-72 lg:h-80",
+  "h-72 sm:h-80 lg:h-[22rem]",
+  "h-80 sm:h-96 lg:h-[27rem]",
+  "h-72 sm:h-80 lg:h-[22rem]",
+  "h-64 sm:h-72 lg:h-80",
+];
+
+/** Frame 003 — the five-flavour lineup. */
+export function Flavours() {
+  return (
+    <section id="flavours" className="relative overflow-hidden bg-coal py-24 lg:py-32">
+      {/* spotlight behind the lineup */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_50%_45%,rgba(255,255,255,0.08),transparent_65%)]" />
+
+      <h2 className="sr-only">NITRO flavours</h2>
+
+      <ul className="relative mx-auto grid max-w-6xl grid-cols-2 items-end gap-x-6 gap-y-14 px-5 sm:px-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
+        {flavors.map((flavor, i) => (
+          <li
+            key={flavor.id}
+            className={`group flex cursor-pointer flex-col items-center text-center ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}
+          >
+            <div className="transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.03]">
+              <EnergyCan flavor={flavor} className={`aspect-[0.34] ${heights[i]}`} />
+            </div>
+            <h3 className="display-italic mt-7 text-lg text-white transition-colors group-hover:text-nitro sm:text-xl">
+              {flavor.name}
+            </h3>
+            <p className="mt-1 text-[0.7rem] font-medium tracking-wide text-white/50">{flavor.intensity}</p>
+            <p className="mt-1.5 text-[0.95rem] font-extrabold text-white">{flavor.price}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
