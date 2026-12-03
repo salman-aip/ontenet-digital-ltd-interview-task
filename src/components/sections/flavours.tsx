@@ -34,12 +34,12 @@ export function Flavours() {
                   style={{ background: `radial-gradient(circle, ${flavor.accent}40 0%, transparent 65%)` }}
                 />
                 <div className={`relative aspect-[0.4] ${heights[i]}`}>
-                  {/* thin flavour-colour rim tracing the can body (body starts
-                      ~1% into the PNG box) so the shape reads on black */}
+                  {/* very faint neutral silver rim light tracing the can body
+                      (body starts ~1% into the PNG box) so the shape reads on black */}
                   <div
                     aria-hidden
                     style={{
-                      borderColor: `${flavor.accent}85`,
+                      borderColor: "rgba(225,225,225,0.20)",
                       left: "calc(1% - 2px)",
                       top: `${flavor.bodyTop}%`,
                       width: `calc(${flavor.bodyWidth}% + 4px)`,
