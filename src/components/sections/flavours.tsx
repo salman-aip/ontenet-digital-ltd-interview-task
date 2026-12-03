@@ -3,11 +3,11 @@ import { flavors } from "@/data/flavors";
 
 /** Can heights from the Figma frame — centre (GREEN) is the hero flavour. */
 const heights = [
-  "h-64 sm:h-72 lg:h-80",
-  "h-72 sm:h-80 lg:h-[22rem]",
+  "h-64 sm:h-72 lg:h-[21rem]",
+  "h-72 sm:h-80 lg:h-96",
   "h-80 sm:h-96 lg:h-[27rem]",
-  "h-72 sm:h-80 lg:h-[22rem]",
-  "h-64 sm:h-72 lg:h-80",
+  "h-72 sm:h-80 lg:h-96",
+  "h-64 sm:h-72 lg:h-[21rem]",
 ];
 
 /** Frame 003 — the five-flavour lineup. */
@@ -15,11 +15,11 @@ export function Flavours() {
   return (
     <section id="flavours" className="relative overflow-hidden bg-coal py-24 lg:py-32">
       {/* spotlight behind the lineup */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_50%_45%,rgba(255,255,255,0.08),transparent_65%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_50%_45%,rgba(255,255,255,0.05),transparent_65%)]" />
 
       <h2 className="sr-only">NITRO flavours</h2>
 
-      <ul className="relative mx-auto grid max-w-6xl grid-cols-2 items-end gap-x-6 gap-y-14 px-5 sm:px-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
+      <ul className="relative mx-auto grid max-w-[110rem] grid-cols-2 items-end gap-x-6 gap-y-14 px-5 sm:px-8 md:grid-cols-3 lg:grid-cols-5 lg:px-14 lg:gap-x-8">
         {flavors.map((flavor, i) => (
           <li
             key={flavor.id}
@@ -45,13 +45,13 @@ export function Flavours() {
             {/* floor shadow — centre flavour is active, hover activates the rest */}
             <div
               aria-hidden
-              className={`-mt-2 h-5 w-[78%] rounded-[100%] transition-all duration-500 group-hover:border-[3px] group-hover:border-[#3C3C3C] group-hover:bg-[#828282] group-hover:shadow-[0_4px_29.9px_0_#E0E6005C] ${
+              className={`-mt-3 h-[1.15rem] w-[92%] rounded-[100%] transition-all duration-500 group-hover:border-[3px] group-hover:border-[#3C3C3C] group-hover:bg-[#828282] group-hover:shadow-[0_4px_29.9px_0_#E0E6005C] ${
                 i === 2
                   ? "border-[3px] border-[#3C3C3C] bg-[#828282] shadow-[0_4px_29.9px_0_#E0E6005C]"
                   : "bg-[#212121]"
               }`}
             />
-            <h3 className="display-italic mt-6 text-lg text-white transition-colors group-hover:text-nitro sm:text-xl">
+            <h3 className="display-italic mt-8 text-base whitespace-nowrap text-white transition-colors group-hover:text-nitro sm:text-lg xl:text-xl">
               {flavor.name}
             </h3>
             <p className="mt-1 text-[0.7rem] font-medium tracking-wide text-white/50">{flavor.intensity}</p>
