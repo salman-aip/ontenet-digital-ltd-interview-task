@@ -1,4 +1,5 @@
-import { EnergyCan, flavors } from "@/components/energy-can";
+import Image from "next/image";
+import { flavors } from "@/data/flavors";
 
 /** Can heights from the Figma frame — centre (GREEN) is the hero flavour. */
 const heights = [
@@ -24,8 +25,22 @@ export function Flavours() {
             key={flavor.id}
             className={`group flex cursor-pointer flex-col items-center text-center ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}
           >
-            <div className="transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.03]">
-              <EnergyCan flavor={flavor} className={`aspect-[0.34] ${heights[i]}`} />
+            <div className="relative transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.03]">
+              {/* flavour glow */}
+              <div
+                className="animate-pulse-glow absolute inset-[10%] rounded-full blur-3xl"
+                style={{ background: `radial-gradient(circle, ${flavor.accent}40 0%, transparent 65%)` }}
+              />
+              <div className={`relative aspect-[0.4] ${heights[i]}`}>
+                <Image
+                  src={flavor.image}
+                  alt={`${flavor.name} energy drink can`}
+                  width={flavor.imageWidth}
+                  height={flavor.imageHeight}
+                  sizes="(max-width: 768px) 40vw, 12rem"
+                  className="h-full w-full object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]"
+                />
+              </div>
             </div>
             <h3 className="display-italic mt-7 text-lg text-white transition-colors group-hover:text-nitro sm:text-xl">
               {flavor.name}
