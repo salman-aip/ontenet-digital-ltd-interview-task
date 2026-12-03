@@ -1,5 +1,55 @@
 import Image from "next/image";
-import { flavors } from "@/data/flavors";
+import { flavors, type Flavor } from "@/data/flavors";
+
+/**
+ * Shadow sizing measured against the reference cans:
+ * the idle disc is 87% of the can-body width, the active grey disc is 106%.
+ * Inside shadow-active.png the grey disc is 264px of the 325px frame and its
+ * vertical centre sits at 45.5% of the frame height.
+ */
+const IDLE_WIDTH = 0.87;
+const ACTIVE_WIDTH = 1.06 * (325 / 264);
+const ACTIVE_ANCHOR = "45.5%";
+
+function FloorShadow({ flavor, active }: { flavor: Flavor; active: boolean }) {
+  const center = 1 + flavor.bodyWidth / 2;
+
+  return (
+    <>
+      <Image
+        src="/images/shadow-idle.png"
+        alt=""
+        aria-hidden
+        width={217}
+        height={33}
+        style={{
+          width: `${flavor.bodyWidth * IDLE_WIDTH}%`,
+          left: `${center}%`,
+          top: `${flavor.bodyBottom}%`,
+        }}
+        className={`pointer-events-none absolute h-auto max-w-none -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 ${
+          active ? "opacity-0" : "opacity-100 group-hover:opacity-0"
+        }`}
+      />
+      <Image
+        src="/images/shadow-active.png"
+        alt=""
+        aria-hidden
+        width={325}
+        height={100}
+        style={{
+          width: `${flavor.bodyWidth * ACTIVE_WIDTH}%`,
+          left: `${center}%`,
+          top: `${flavor.bodyBottom}%`,
+          transform: `translate(-50%, -${ACTIVE_ANCHOR})`,
+        }}
+        className={`pointer-events-none absolute h-auto max-w-none transition-opacity duration-500 ${
+          active ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+        }`}
+      />
+    </>
+  );
+}
 
 /** Can heights from the Figma frame — centre (GREEN) is the hero flavour. */
 const heights = [
@@ -51,22 +101,15 @@ export function Flavours() {
                     width={flavor.imageWidth}
                     height={flavor.imageHeight}
                     sizes="(max-width: 768px) 40vw, 12rem"
-                    className="relative h-full w-full object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.8)]"
+                    className="relative h-full w-full object-contain"
                   />
                 </div>
               </div>
-              {/* floor shadow — same width as the can body, never wider.
-                  Body starts ~1% into the PNG box; centre flavour is active,
-                  hover activates the rest */}
-              <div
-                aria-hidden
-                style={{ width: `${flavor.bodyWidth}%`, top: `${flavor.bodyBottom}%` }}
-                className={`absolute left-[1%] h-[1.15rem] -translate-y-1/2 rounded-[100%] transition-all duration-500 group-hover:border-[3px] group-hover:border-[#3C3C3C] group-hover:bg-[#828282] group-hover:shadow-[0_4px_29.9px_0_#E0E6005C] ${
-                  i === 2
-                    ? "border-[3px] border-[#3C3C3C] bg-[#828282] shadow-[0_4px_29.9px_0_#E0E6005C]"
-                    : "bg-[#212121]"
-                }`}
-              />
+              {/* Floor shadows from the design: a flat dark ellipse under the
+                  side cans, and the wider grey disc with its yellow glow under
+                  the centre can. The can covers the top half of the ellipse.
+                  Hover swaps a side can onto the glowing disc. */}
+              <FloorShadow flavor={flavor} active={i === 2} />
             </div>
             <h3 className="display-italic mt-8 text-base whitespace-nowrap text-white transition-colors group-hover:text-nitro sm:text-lg xl:text-xl">
               {flavor.name}
