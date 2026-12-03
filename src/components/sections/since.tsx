@@ -1,4 +1,4 @@
-import { EnergyCan, flavors } from "@/components/energy-can";
+import Image from "next/image";
 
 /** Monochrome sports-photo panel, drawn with gradients/SVG (no photo asset). */
 function PhotoPanel() {
@@ -41,11 +41,14 @@ export function Since() {
             <PhotoPanel />
           </div>
           {/* horizontal can overlapping the photo and headline */}
-          <div className="absolute top-1/2 left-1/2 z-10 h-[clamp(6.5rem,15vw,11.5rem)] w-[clamp(19rem,48vw,42rem)] -translate-x-1/2 -translate-y-1/2 lg:left-[54%]">
+          <div className="absolute top-1/2 left-1/2 z-10 aspect-[1024/411] w-[clamp(20rem,52vw,46rem)] -translate-x-1/2 -translate-y-1/2 lg:left-[54%]">
             <div className="animate-float-slow relative h-full w-full">
-              <EnergyCan
-                flavor={flavors[2]}
-                className="absolute top-1/2 left-1/2 aspect-[0.34] h-[clamp(19rem,48vw,42rem)] -translate-x-1/2 -translate-y-1/2 rotate-90"
+              <Image
+                src="/images/nitro-can-horizontal.png"
+                alt="NITRO energy drink can"
+                fill
+                sizes="(max-width: 768px) 92vw, 46rem"
+                className="object-contain drop-shadow-[0_35px_50px_rgba(0,0,0,0.85)]"
               />
             </div>
           </div>
