@@ -1,30 +1,17 @@
 import Image from "next/image";
 
-/** Monochrome sports-photo panel, drawn with gradients/SVG (no photo asset). */
+/** Monochrome football photo panel (real artwork). */
 function PhotoPanel() {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-[1.8rem] bg-[linear-gradient(160deg,#4a4a4a_0%,#1a1a1a_45%,#050505_100%)]">
-      {/* floodlight glows */}
-      <div className="absolute -top-10 right-[12%] h-48 w-48 rounded-full bg-white/25 blur-3xl" />
-      <div className="absolute top-[30%] left-[8%] h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-      {/* pitch stripes */}
-      <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.06)_0_3rem,transparent_3rem_6rem)] [mask-image:linear-gradient(to_top,black,transparent)]" />
-      {/* floodlight beams */}
-      <div className="absolute -top-[20%] left-[16%] h-[85%] w-[16%] rotate-[24deg] bg-gradient-to-b from-white/25 to-transparent blur-md" />
-      <div className="absolute -top-[20%] right-[20%] h-[85%] w-[13%] rotate-[-20deg] bg-gradient-to-b from-white/20 to-transparent blur-md" />
-      {/* ball */}
-      <svg viewBox="0 0 100 100" className="absolute bottom-[6%] left-[10%] w-[15%] opacity-90" aria-hidden>
-        <circle cx="50" cy="50" r="46" fill="#e8e8e8" />
-        <polygon points="50,32 64,42 59,58 41,58 36,42" fill="#111" />
-        <polygon points="50,6 60,20 42,20" fill="#111" />
-        <polygon points="88,38 76,48 84,62" fill="#111" />
-        <polygon points="76,86 60,78 50,92" fill="#111" />
-        <polygon points="24,86 40,78 32,64" fill="#111" />
-        <polygon points="12,38 24,48 16,62" fill="#111" />
-        <circle cx="50" cy="50" r="46" fill="none" stroke="#111" strokeWidth="2" />
-      </svg>
-      {/* grain / fade */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.65)_100%)]" />
+    <div className="relative h-full w-full overflow-hidden rounded-[1.8rem]">
+      <Image
+        src="/images/nitro-hero-player.png"
+        alt="Football player with a ball"
+        fill
+        sizes="(max-width: 1024px) 92vw, 44rem"
+        className="object-cover object-bottom"
+      />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.45)_100%)]" />
     </div>
   );
 }
@@ -54,15 +41,16 @@ export function Since() {
           </div>
         </div>
 
-        {/* headline */}
-        <h2 className="display-italic relative z-20 text-center text-[19vw] leading-[0.88] text-nitro sm:text-7xl lg:col-span-4 lg:text-left lg:text-[5.2rem] xl:text-[6.5rem]">
-          <span className="block">SINCE</span>
-          <span className="block lg:ml-10">2002</span>
-          <span className="block">
-            PROD
-            <br />
-            UCING
-          </span>
+        {/* headline artwork */}
+        <h2 className="relative z-20 lg:col-span-4">
+          <Image
+            src="/images/nitro-since-tagline.png"
+            alt="SINCE 2002 PRODUCING"
+            width={570}
+            height={646}
+            sizes="(max-width: 1024px) 78vw, 26rem"
+            className="mx-auto w-[min(78vw,24rem)] lg:mx-0 lg:w-full lg:max-w-[26rem]"
+          />
         </h2>
       </div>
     </section>
