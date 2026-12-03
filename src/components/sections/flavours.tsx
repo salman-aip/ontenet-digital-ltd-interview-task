@@ -45,7 +45,7 @@ export function Flavours() {
                       width: `calc(${flavor.bodyWidth}% + 4px)`,
                       height: `${flavor.bodyBottom - flavor.bodyTop}%`,
                     }}
-                    className="absolute rounded-[1.3rem] border"
+                    className="absolute rounded-[1.3rem] border-x"
                   />
                   <Image
                     src={flavor.image}
