@@ -25,8 +25,8 @@ export function Flavours() {
             key={flavor.id}
             className={`group flex cursor-pointer flex-col items-center text-center ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}
           >
-            {/* can box — its width defines the product width for the shadow */}
-            <div className="flex w-fit flex-col items-start">
+            {/* can box — its width/height define the product bounds for the shadow */}
+            <div className="relative w-fit">
               <div className="relative transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.03]">
                 {/* flavour glow */}
                 <div
@@ -49,8 +49,8 @@ export function Flavours() {
                   hover activates the rest */}
               <div
                 aria-hidden
-                style={{ width: `${flavor.bodyWidth}%` }}
-                className={`-mt-3 ml-[1%] h-[1.15rem] rounded-[100%] transition-all duration-500 group-hover:border-[3px] group-hover:border-[#3C3C3C] group-hover:bg-[#828282] group-hover:shadow-[0_4px_29.9px_0_#E0E6005C] ${
+                style={{ width: `${flavor.bodyWidth}%`, top: `${flavor.bodyBottom}%` }}
+                className={`absolute left-[1%] h-[1.15rem] -translate-y-1/2 rounded-[100%] transition-all duration-500 group-hover:border-[3px] group-hover:border-[#3C3C3C] group-hover:bg-[#828282] group-hover:shadow-[0_4px_29.9px_0_#E0E6005C] ${
                   i === 2
                     ? "border-[3px] border-[#3C3C3C] bg-[#828282] shadow-[0_4px_29.9px_0_#E0E6005C]"
                     : "bg-[#212121]"
