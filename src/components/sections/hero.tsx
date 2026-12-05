@@ -41,60 +41,62 @@ const socials = [
 /** Frame 001 — hero: giant NITRO type behind a horizontal can. */
 export function Hero() {
   return (
-    <section id="home" className="relative flex min-h-svh flex-col overflow-hidden bg-coal">
-      {/* vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_42%,rgba(223,255,0,0.09),transparent_65%),radial-gradient(ellipse_90%_90%_at_50%_50%,transparent_45%,rgba(0,0,0,0.85)_100%)]" />
+    <>
+      <section id="home" className="relative flex min-h-svh flex-col overflow-hidden bg-coal">
+        {/* vignette */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_42%,rgba(223,255,0,0.09),transparent_65%),radial-gradient(ellipse_90%_90%_at_50%_50%,transparent_45%,rgba(0,0,0,0.85)_100%)]" />
 
-      {/* stage */}
-      <div className="relative flex flex-1 items-center justify-center pt-24">
-        <h1 className="display-italic animate-rise pointer-events-none relative z-0 text-center text-[31vw] leading-[0.85] text-nitro select-none lg:text-[24rem] xl:text-[29rem]">
-          NITRO
-        </h1>
+        {/* stage */}
+        <div className="relative flex flex-1 items-center justify-center pt-24">
+          <h1 className="display-italic animate-rise pointer-events-none relative z-0 text-center text-[31vw] leading-[0.85] text-nitro select-none lg:text-[24rem] xl:text-[29rem]">
+            NITRO
+          </h1>
 
-        {/* real can artwork, laid over the headline */}
-        <div className="absolute top-110 lg:top-125 xl:top-135 left-1/2 z-10 aspect-[1024/406] w-[clamp(22rem,60vw,54rem)] -translate-x-1/2 -translate-y-1/2">
-          <div className="animate-float relative h-full w-full">
-            <Image
-              src="/images/nitro-can-hero.png"
-              alt="NITRO energy drink can"
-              fill
-              priority
-              sizes="(max-width: 768px) 92vw, 54rem"
-              className="object-contain drop-shadow-[0_35px_50px_rgba(0,0,0,0.85)]"
-            />
+          {/* real can artwork, laid over the headline */}
+          <div className="absolute top-110 lg:top-125 xl:top-135 left-1/2 z-10 aspect-[1024/406] w-[clamp(22rem,60vw,54rem)] -translate-x-1/2 -translate-y-1/2">
+            <div className="animate-float relative h-full w-full">
+              <Image
+                src="/images/nitro-can-hero.png"
+                alt="NITRO energy drink can"
+                fill
+                priority
+                sizes="(max-width: 768px) 92vw, 54rem"
+                className="object-contain drop-shadow-[0_35px_50px_rgba(0,0,0,0.85)]"
+              />
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* bottom bar */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[110rem] flex-col items-center gap-6 px-5 pb-9 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-14">
-        <p className="max-w-[17rem] text-center text-[0.62rem] leading-relaxed font-medium tracking-[0.14em] text-white/70 uppercase lg:text-left">
-          {/* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc pulvinar libero et velit interdum, ac. */}
-        </p>
+        {/* bottom bar */}
+        <div className="relative z-20 mx-auto flex w-full max-w-[110rem] flex-col items-center gap-6 px-5 pb-9 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-14">
+          <p className="max-w-[17rem] text-center text-[0.62rem] leading-relaxed font-medium tracking-[0.14em] text-white/70 uppercase lg:text-left">
+            {/* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc pulvinar libero et velit interdum, ac. */}
+          </p>
 
-        <div className="flex items-center gap-3 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-          <a href="#flavours" className="bg-white px-7 py-2.5 text-[0.7rem] font-extrabold tracking-wide text-black uppercase transition-transform hover:scale-105">
-            Buy Now
-          </a>
-          <a href="#since" className="border border-white/50 px-7 py-2.5 text-[0.7rem] font-extrabold tracking-wide text-white uppercase transition-colors hover:border-nitro hover:text-nitro">
-            More Info
-          </a>
+          <div className="flex items-center gap-3 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+            <a href="#flavours" className="bg-white px-7 py-2.5 text-[0.7rem] font-extrabold tracking-wide text-black uppercase transition-transform hover:scale-105">
+              Buy Now
+            </a>
+            <a href="#since" className="border border-white/50 px-7 py-2.5 text-[0.7rem] font-extrabold tracking-wide text-white uppercase transition-colors hover:border-nitro hover:text-nitro">
+              More Info
+            </a>
+          </div>
         </div>
+      </section>
 
-        <ul className="flex items-center gap-3">
-          {socials.map(({ label, Icon }) => (
-            <li key={label}>
-              <a
-                href="#home"
-                aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-nitro/70 text-nitro transition-all hover:bg-nitro hover:text-black"
-              >
-                <Icon />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+      <ul className="fixed right-4 bottom-4 z-50 flex items-center gap-3 sm:right-8 sm:bottom-8">
+        {socials.map(({ label, Icon }) => (
+          <li key={label}>
+            <a
+              href="#home"
+              aria-label={label}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-nitro/70 text-nitro transition-all hover:bg-nitro hover:text-black"
+            >
+              <Icon />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
