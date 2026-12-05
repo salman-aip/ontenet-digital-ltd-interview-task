@@ -52,7 +52,7 @@ export function Hero() {
         </h1>
 
         {/* real can artwork, laid over the headline */}
-        <div className="absolute top-1/2 left-1/2 z-10 aspect-[1024/406] w-[clamp(22rem,60vw,54rem)] -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute top-110 lg:top-125 xl:top-135 left-1/2 z-10 aspect-[1024/406] w-[clamp(22rem,60vw,54rem)] -translate-x-1/2 -translate-y-1/2">
           <div className="animate-float relative h-full w-full">
             <Image
               src="/images/nitro-can-hero.png"
@@ -69,7 +69,7 @@ export function Hero() {
       {/* bottom bar */}
       <div className="relative z-20 mx-auto flex w-full max-w-[110rem] flex-col items-center gap-6 px-5 pb-9 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-14">
         <p className="max-w-[17rem] text-center text-[0.62rem] leading-relaxed font-medium tracking-[0.14em] text-white/70 uppercase lg:text-left">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc pulvinar libero et velit interdum, ac.
+          {/* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc pulvinar libero et velit interdum, ac. */}
         </p>
 
         <div className="flex items-center gap-3 lg:absolute lg:left-1/2 lg:-translate-x-1/2">

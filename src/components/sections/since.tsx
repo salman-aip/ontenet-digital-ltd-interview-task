@@ -24,7 +24,7 @@ export function Since() {
       <div className="relative mx-auto grid max-w-[110rem] items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-14">
         {/* photo + can */}
         <div className="relative lg:col-span-8">
-          <div className="h-[22rem] sm:h-[26rem] lg:h-[32rem] lg:w-[78%]">
+          <div className="h-[28rem] sm:h-[34rem] lg:h-[44rem] lg:w-[78%]">
             <PhotoPanel />
           </div>
           {/* horizontal can overlapping the photo and reaching towards the headline */}
